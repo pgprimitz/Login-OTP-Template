@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StepTracker - Tu Actividad Saludable</title>
+    <!-- Favicon sutil -->
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2839/2839180.png" type="image/x-icon">
+    <!-- Cargar Estilos Premium -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Contenedor Único de Alertas y Mensajes de Respuesta -->
+        <div id="alert" class="alert"></div>
+
+        <!-- ================= PANTALLA 1: REGISTRO DE USUARIO ================= -->
+        <div id="register-screen" class="screen card active">
+            <h1 id="reg-title">StepTracker 🏃</h1>
+            <p id="reg-subtitle" class="subtitle">Creá tu cuenta de forma rápida y gratuita para comenzar a registrar tu actividad diaria.</p>
+
+            <form id="reg-form">
+                <div class="form-group">
+                    <label for="reg-email">Correo Electrónico</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="reg-email" placeholder="nombre@tup.edu.ar" required autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-password">Contraseña</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="reg-password" placeholder="••••••••" required autocomplete="new-password">
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-reg" class="btn">Crear Cuenta</button>
+                <a href="#" id="toggle-auth-mode" class="link-action">¿Ya tenés cuenta? Iniciar Sesión</a>
+            </form>
+        </div>
+
+        <!-- ================= PANTALLA 2: VERIFICACIÓN OTP ================= -->
+        <div id="verify-screen" class="screen card">
+            <h1>Verificá tu correo 📬</h1>
+            <p class="subtitle">Ingresá el código OTP de 6 dígitos que enviamos a tu bandeja de correo (o consola del servidor).</p>
+
+            <form id="verify-form">
+                <div class="otp-container">
+                    <input type="text" class="otp-input" maxlength="1" required autocomplete="off">
+                    <input type="text" class="otp-input" maxlength="1" required autocomplete="off">
+                    <input type="text" class="otp-input" maxlength="1" required autocomplete="off">
+                    <input type="text" class="otp-input" maxlength="1" required autocomplete="off">
+                    <input type="text" class="otp-input" maxlength="1" required autocomplete="off">
+                    <input type="text" class="otp-input" maxlength="1" required autocomplete="off">
+                </div>
+
+                <button type="submit" id="btn-verify" class="btn">Verificar e Ingresar</button>
+
+                <a href="#" id="btn-back-to-register" class="link-action">← Volver al registro</a>
+            </form>
+        </div>
+
+        <!-- ================= PANTALLA 3: DASHBOARD PRINCIPAL ================= -->
+        <div id="dashboard-screen" class="screen card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="font-weight: 700; font-size: 22px; color: var(--purple-deep);">Mi Progreso 📈</h2>
+                <a href="#" id="btn-logout" class="link-action" style="margin-top: 0; color: #c53030; font-size: 13px; font-weight: 600;">Cerrar Sesión</a>
+            </div>
+
+            <!-- Grilla de Estadísticas Acumuladas -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div id="stat-total" class="stat-val">0</div>
+                    <div class="stat-lbl">Pasos Totales</div>
+                </div>
+                <div class="stat-card">
+                    <div id="stat-avg" class="stat-val">0</div>
+                    <div class="stat-lbl">Prom. Diario</div>
+                </div>
+                <div class="stat-card">
+                    <div id="stat-days" class="stat-val">0</div>
+                    <div class="stat-lbl">Días Meta 🎉</div>
+                </div>
+            </div>
+
+            <!-- Formulario de Registro Diario -->
+            <form id="steps-form" style="background: rgba(243, 235, 255, 0.2); padding: 20px; border-radius: 12px; border: 1px dashed rgba(111, 45, 181, 0.15);">
+                <h3 style="font-size: 15px; font-weight: 600; margin-bottom: 12px; color: var(--purple-medium);">Loggear Actividad de Hoy</h3>
+                
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label for="step-date" style="font-size: 11px;">Fecha de Actividad</label>
+                    <input type="date" id="step-date" required style="padding: 10px 12px; font-size: 13px;">
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <div style="flex: 1;">
+                        <label for="step-count" style="font-size: 11px;">Pasos Caminados</label>
+                        <input type="number" id="step-count" placeholder="Ej: 8500" min="0" required style="padding: 10px 12px; font-size: 13px;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="step-time" style="font-size: 11px;">Tiempo Aprox (Min)</label>
+                        <input type="number" id="step-time" placeholder="Ej: 45" min="0" required style="padding: 10px 12px; font-size: 13px;">
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-steps" class="btn" style="padding: 12px; font-size: 14px;">Registrar Día</button>
+            </form>
+
+            <!-- Sección Historial -->
+            <div class="history-section">
+                <div class="history-header">
+                    <h3>Historial Diario</h3>
+                </div>
+                <div id="history-list" class="history-list">
+                    <!-- Dinámico -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Cargar Lógica Interactiva y API REST -->
+    <script src="app.js"></script>
+</body>
+</html>

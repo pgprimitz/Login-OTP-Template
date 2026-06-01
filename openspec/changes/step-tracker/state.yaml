@@ -1,0 +1,13 @@
+change: step-tracker
+phase: archive
+status: success
+completed_phases:
+  - explore
+  - propose
+  - spec
+  - design
+  - tasks
+  - apply
+  - verify
+  - archive
+next_recommended: none
